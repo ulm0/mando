@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - name: vet and test
+        run: go vet ./... && go test ./...
+      - name: arm64 build
+        run: CGO_ENABLED=0 GOARCH=arm64 go build -o /dev/null ./cmd/mando
+      - name: overlays and scripts
+        run: |
+          sudo apt-get install -y -q device-tree-compiler
+          for b in zero2w radxa-zero3w; do dtc -@ -q -I dts -O dtb -o /dev/null boards/$b/mcp2515.dts; done
+          sh -n scripts/*.sh images/can-up/can-up.sh kernel/flavor.sh

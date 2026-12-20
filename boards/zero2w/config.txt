@@ -1,0 +1,13 @@
+# mando - Raspberry Pi Zero 2 W - LinuxKit, mainline kernel (no U-Boot: the firmware loads kernel and DT). Same base as umbral.
+arm_64bit=1
+kernel=kernel8.img
+# fw.cpio.gz: /lib/firmware only, no /init, so brcmfmac and the Bluetooth patch RAM find their files before the root is mounted (umbral's README, "Firmware before the root")
+initramfs fw.cpio.gz followkernel
+# the mainline DT with boards/zero2w/mcp2515.dts merged in by build.sh
+device_tree=bcm2837-rpi-zero-2-w.dtb
+enable_uart=1
+gpu_mem=16
+disable_splash=1
+camera_auto_detect=0
+display_auto_detect=0
+os_check=0

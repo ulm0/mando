@@ -1,0 +1,31 @@
+// MCP2515 on SPI0 CE0 (GPIO8), INT on GPIO25: the wiring of the common Raspberry Pi CAN HATs (pins 19, 21, 23, 24, 22).
+// Applied with fdtoverlay to the MAINLINE bcm2837-rpi-zero-2-w.dtb (it has __symbols__), as umbral applies its DS3231.
+// clock-frequency MUST match the crystal on the module: 8 MHz on most blue MCP2515+TJA1050 boards, 12 MHz on the Waveshare RS485 CAN HAT, 16 MHz on others.
+/dts-v1/;
+/plugin/;
+
+&{/} {
+	can0_osc: can0-osc {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <12000000>;
+	};
+};
+
+&spi {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi0_gpio7>;
+	cs-gpios = <&gpio 8 1>; /* GPIO_ACTIVE_LOW */
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	can@0 {
+		compatible = "microchip,mcp2515";
+		reg = <0>;
+		clocks = <&can0_osc>;
+		interrupt-parent = <&gpio>;
+		interrupts = <25 8>; /* IRQ_TYPE_LEVEL_LOW */
+		spi-max-frequency = <10000000>;
+	};
+};

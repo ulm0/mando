@@ -1,0 +1,35 @@
+# mando: LinuxKit image for the Tesla CAN box. One file for both boards; build.sh replaces the upper-case names.
+# The root is a read-only squashfs; nothing on the box is writable except tmpfs (/run, /tmp, /var). No getty, no sshd, no shell service.
+# Package pins are umbral's (deploy/zero2w/os/zero2w.yml), already proven on the Zero 2 W.
+kernel:
+  image: KERNEL_IMAGE
+  cmdline: "CONSOLE panic=10 loglevel=4"
+  tar: none
+init:
+  - linuxkit/init:1c3e4933ceabd7418b961d66d5d884bf0044ac64@sha256:46899610b7f12e7a63cf1da2b71b71e9242b4d68daee26542c31a9756ff2dd84
+  - linuxkit/runc:9442aa234715e751a16144f1d4ae3fd1a00fd492@sha256:a24c4eb57ca4c0f70e7f6a4da06ab18f26b276b152e22af4365f2ec50a1387bd
+  - linuxkit/containerd:eb5daf20704109ea58abb38d2b808e0c3a7e3717@sha256:0ca01ddea892841fee3817632ec7e67c79892bb049a4db9d1b2a9a472b6b91ba
+  - linuxkit/memlogd:19b0fdec83dded95e0a2f97a8ca6868f5e83c401@sha256:c472c63a2164b7cc334199c4e38d58c4f3b574a3ffe3cc314bfead96b8688505
+onboot:
+  - name: sysctl
+    image: linuxkit/sysctl:43ac1d39da329c3567fcb9689e5ca99de6d169b6@sha256:3e8668296e4b51859ef025f9ca8486c1ea99059c9d42f6bea7567b1d0445c145
+  # can0 up at 500 kbit/s in LISTEN-ONLY mode: the controller itself cannot drive the bus (no ACK, no frames, no error frames).
+  # Leaving listen-only is a deliberate change to this line (CAN_MODE in build.sh), never a runtime switch.
+  - name: can-up
+    image: CANUP_IMAGE
+    command: ["/usr/local/bin/can-up.sh", "can0", "500000", "CAN_MODE"]
+    net: host
+    capabilities: [CAP_NET_ADMIN]
+services:
+  - name: logwrite
+    image: linuxkit/logwrite:24e6a76c2d45a7679d4f53db9ea377373b543dc7@sha256:884237592df433a0eb032a7631c862b519e8213596d7756e35251be6e8b906f5
+  # the app: unprivileged, no capabilities, read-only root. It shares the host's network namespace only to see can0 (CAN_RAW needs no capability).
+  - name: mando
+    image: MANDO_IMAGE
+    command: ["/usr/local/bin/mando", "-iface", "can0", "-tx-rules", "/etc/mando/tx.json"]
+    net: host
+    uid: 1000
+    gid: 1000
+    capabilities: ["none"]
+    noNewPrivileges: true
+    readonly: true

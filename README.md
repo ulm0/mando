@@ -21,6 +21,25 @@ Not yet: BLE key pairing (teslamotors/vehicle-command), automations, the low-pow
 
 Nothing here disables, fools or works around driver-assistance safety features (Autopilot attention checks, lane departure, speed warnings) or unlocks paid software. Pull requests that do are closed.
 
+## Related projects
+
+Prior art worth reading before writing anything new. Listed as of December 2026; check each one's state before relying on it.
+
+**Plug-in boxes**
+- [ev-open-can-tools](https://github.com/ev-open-can-tools/ev-open-can-tools): a vehicle-agnostic CAN mod toolkit, where the community regrouped after the original GitLab repositories went down.
+
+**Signals and analysis**
+- [model3dbc](https://github.com/amund7/model3dbc): DBC files for the Model 3/Y, for Vector, Kvaser or Peak tools and for the community's [CANBUS-Analyzer](https://github.com/amund7/CANBUS-Analyzer) and [SavvyCAN](https://www.savvycan.com).
+- ESP32-ScanMyTesla: an ESP32 as a Bluetooth CAN adapter for the Scan My Tesla app.
+- [tm3-can-logger](https://github.com/k-korn/tm3-can-logger): CAN logger and live dashboard for the Model 3.
+
+**Platforms**
+- [OVMS 3](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3): open, scriptable vehicle monitoring, diagnosis and control.
+- [tesberry](https://github.com/tesberry/tesberry): a Raspberry Pi in the Tesla, with a UI opened from the car's browser.
+- [vehicle-command](https://github.com/teslamotors/vehicle-command): Tesla's official Go SDK for BLE key commands (roadmap step 4).
+
+Left out on purpose: projects whose focus is unlocking FSD or defeating Autopilot attention checks (see "Out of scope"). Their hardware notes (MCP2515, the X179 connector) can still be useful references.
+
 ## Layout
 
 | Path | What |

@@ -1,0 +1,35 @@
+// MCP2515 on SPI3 (pins M1) of the Radxa ZERO 3W's 40-pin header, wired like a Raspberry Pi CAN HAT (pins 19, 21, 23, 24, 22).
+// Applied with fdtoverlay to the mainline rk3566-radxa-zero-3w.dtb (the kernel must build its dtbs with -@ so __symbols__ is there: DTC_FLAGS=-@).
+//
+// VERIFY BEFORE THE FIRST BOOT against the schematic (dl.radxa.com/zero3/docs/hw/3w/radxa_zero_3w_v1110_schematic.pdf):
+//  - that pins 19/21/23/24 are SPI3_MOSI_M1 / SPI3_MISO_M1 / SPI3_CLK_M1 / SPI3_CS0_M1 (mainline rk3568-pinctrl.dtsi confirms the functions are
+//    GPIO4_C3 / GPIO4_C5 / GPIO4_C2 / GPIO4_C6; the schematic confirms which header pins they reach);
+//  - which GPIO header pin 22 is (written here as GPIO3_C1 = gpio3 pin 17: UNCHECKED, a placeholder).
+// clock-frequency MUST match the module's crystal (see boards/zero2w/mcp2515.dts).
+/dts-v1/;
+/plugin/;
+
+&{/} {
+	can0_osc: can0-osc {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <12000000>;
+	};
+};
+
+&spi3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3m1_pins &spi3m1_cs0>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	can@0 {
+		compatible = "microchip,mcp2515";
+		reg = <0>;
+		clocks = <&can0_osc>;
+		interrupt-parent = <&gpio3>;
+		interrupts = <17 8>; /* placeholder: header pin 22, IRQ_TYPE_LEVEL_LOW */
+		spi-max-frequency = <10000000>;
+	};
+};

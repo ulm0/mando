@@ -1,6 +1,18 @@
 # mando
 
-An open box for a Tesla's CAN bus, in the spirit of the S3XY Commander: a small Linux board behind the console that listens to the car and, later, runs automations. Target car: Model Y (Juniper, 2025+).
+An open-source control box for a Tesla: a small Linux board behind the console, on the car's CAN bus, that the owner fully controls. Target car: Model Y (Juniper, 2025+).
+
+## Goal
+
+Everything an owner expects from an aftermarket control module, in the open:
+
+- **Buttons**: physical buttons mapped to car functions.
+- **Automations**: rules on what the car reports ("when X, do Y").
+- **Shortcuts** for functions buried in the touchscreen menus.
+- **Plug-in**: a harness on an existing connector; no cut wires, out again in minutes.
+- **Yours**: no cloud, no account, no subscription; every frame the box may send is listed with its reason.
+
+It is not there yet: today it only listens. [docs/roadmap.md](docs/roadmap.md) has the order.
 
 Two boards, one image recipe:
 
@@ -15,7 +27,7 @@ Two boards, one image recipe:
 - `mando` (Go, no dependencies) reads every frame and reports every 10 s which ids it saw and how often (`-dump` prints each frame, candump style).
 - Sending exists only through `can.Guard`: an allow list (`/etc/mando/tx.json`) where every id has a reason and a minimum interval. It ships empty.
 
-Not yet: BLE key pairing (teslamotors/vehicle-command), automations, the low-power wake controller, the harness. See [docs/roadmap.md](docs/roadmap.md).
+Not yet: the harness, BLE key pairing (teslamotors/vehicle-command), automations, buttons, sending, the low-power wake controller. See [docs/roadmap.md](docs/roadmap.md).
 
 ## Out of scope
 
@@ -25,10 +37,8 @@ Nothing here disables, fools or works around driver-assistance safety features (
 
 Prior art worth reading before writing anything new. Listed as of December 2026; check each one's state before relying on it.
 
-**Commander-like boxes**
-- Dorky Commander: an open-source alternative to the S3XY Commander (C); needs the S3XY Commander or its harness. Listed at trendshift.io/repositories/334800.
+**Plug-in boxes**
 - [ev-open-can-tools](https://github.com/ev-open-can-tools/ev-open-can-tools): a vehicle-agnostic CAN mod toolkit, where the community regrouped after the original GitLab repositories went down.
-- [CAN Commander](https://github.com/MatthewKuKanich/CAN_Commander): a CAN bus reverse-engineering tool (wired, Wi-Fi or BLE).
 
 **Signals and analysis**
 - [model3dbc](https://github.com/amund7/model3dbc): DBC files for the Model 3/Y, for Vector, Kvaser or Peak tools and for the community's [CANBUS-Analyzer](https://github.com/amund7/CANBUS-Analyzer) and [SavvyCAN](https://www.savvycan.com).
@@ -38,7 +48,7 @@ Prior art worth reading before writing anything new. Listed as of December 2026;
 **Platforms**
 - [OVMS 3](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3): open, scriptable vehicle monitoring, diagnosis and control.
 - [tesberry](https://github.com/tesberry/tesberry): a Raspberry Pi in the Tesla, with a UI opened from the car's browser.
-- [vehicle-command](https://github.com/teslamotors/vehicle-command): Tesla's official Go SDK for BLE key commands (roadmap step 4).
+- [vehicle-command](https://github.com/teslamotors/vehicle-command): Tesla's official Go SDK for BLE key commands (roadmap step 5).
 
 Left out on purpose: projects whose focus is unlocking FSD or defeating Autopilot attention checks (see "Out of scope"). Their hardware notes (MCP2515, the X179 connector) can still be useful references.
 

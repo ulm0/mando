@@ -10,6 +10,8 @@ How to work in this repository. Read README.md first; the map is there.
 - Docs are short, one page per topic, in English, updated in the same change as the code.
 - Go: standard library only unless a dependency is clearly worth it. `gofmt`, `go vet`, `go test ./...` pass before a merge.
 - Pins: every image by digest, every source by commit. Third-party binaries (Pi firmware, Rockchip DDR blob) are checked by sha256.
+- No commercial aftermarket product is named or compared against, anywhere: code, docs, commits, pull requests. Describe mando on its own terms.
+- Commits and pull requests carry no links to AI assistant sessions.
 
 ## Checks
 

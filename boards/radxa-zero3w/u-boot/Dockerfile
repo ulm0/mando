@@ -2,7 +2,7 @@
 # Output: /u-boot-rockchip.bin, written raw at sector 64 (32 KiB) of the eMMC by scripts/mkimg.sh.
 # Built natively on an arm64 builder (the same arm64 docker daemon LinuxKit needs): no cross compiler.
 # Secure boot (signed FIT + the key hash in OTP) is NOT turned on here: docs/secure-boot.md. Never fuse a board before the image boots end to end.
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS build
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 RUN apk add --no-cache git make gcc musl-dev bison flex bc dtc linux-headers \
     python3 python3-dev py3-setuptools py3-elftools swig openssl-dev gnutls-dev util-linux-dev
 # U-Boot v2026.10

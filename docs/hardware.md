@@ -30,4 +30,24 @@ The car's 12 V through a buck converter to 5 V. A Linux board left on drains the
 
 ## Harness
 
-Model Y Juniper: the diagnostic connector is behind the center console. The harness is still to be chosen; until then, nothing is connected to the car.
+Nothing is connected to the car yet, and connecting needs the owner's go (AGENTS.md).
+
+The car's CAN port is connector **X179**: 20 cavities, gray on the Model Y since the 2025 refresh, on the right-hand body harness. Tesla's electrical reference gives two pinouts for that car, by build (SOP):
+
+| Cavities (P / N) | SOP7 | SOP10 |
+|---|---|---|
+| 2 / 3 | Party CAN | Party CAN |
+| 4 / 5 | unused | Body CAN |
+| 9 / 10 | Vehicle CAN | Vehicle CAN |
+| 13 / 14 | Chassis CAN | unused |
+| 20 | GND | GND |
+
+Read on 2026-12-21 from service.tesla.com/docs/ModelY/ElectricalReference (prog-217 is SOP7, prog-289 is SOP10), not yet checked against the car.
+
+- **Which build the car is** comes first. Party and Vehicle CAN sit on the same cavities in both, so they are the base.
+- **X179 has no 12 V.** Power comes from another connector; which one, and its pinout, is still unknown.
+- **One MCP2515 reads one bus.** The image brings up `can0` only; a second bus needs a second controller.
+- **No termination.** The car's buses are already terminated: the module's 120 Ω resistor stays out.
+- **Measure before plugging anything in**, with the harness in the car and its device end open: power reads 12 to 16 V against chassis, GND near 0 V, each CAN line near 2.5 V (P slightly above, N slightly below). A probe that bridges power and a CAN line can damage a controller.
+
+The harness itself, a T that plugs into X179 without cutting a wire, is still to be chosen.

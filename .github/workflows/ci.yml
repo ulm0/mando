@@ -19,6 +19,8 @@ jobs:
         run: go vet ./... && go test ./...
       - name: arm64 build
         run: CGO_ENABLED=0 GOARCH=arm64 go build -o /dev/null ./cmd/mando
+      - name: safe defaults (listen-only, empty allow list)
+        run: sh scripts/check-defaults.sh
       - name: overlays and scripts
         run: |
           sudo apt-get install -y -q device-tree-compiler

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(rkdeveloptool:*)",
+      "Bash(upgrade_tool:*)",
+      "Bash(dd:*)",
+      "Bash(cansend:*)",
+      "Bash(cangen:*)"
+    ]
+  }
+}

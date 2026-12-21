@@ -49,7 +49,7 @@ Left out on purpose: projects whose focus is unlocking FSD or defeating Autopilo
 | `images/` | The app's and `can-up`'s container images. |
 | `kernel/` | Kernel config fragments; `flavor.sh BOARD` prints the lk-kernel flavor. |
 | `boards/<board>/` | Device-tree overlay for the MCP2515, boot files; the Radxa's U-Boot build. |
-| `scripts/build.sh` | Image for one board. `scripts/mkimg.sh`: the disk layout. |
+| `scripts/build.sh` | Image for one board. `scripts/mkimg.sh`: the disk layout. `scripts/check-defaults.sh`: listen-only and an empty allow list are still the defaults. |
 | `docs/` | Hardware, threat model, secure boot, roadmap. |
 
 ## Build
@@ -71,9 +71,4 @@ Output: `out/<board>/mando-<board>.img` and its `.sha256`. On the Radxa, write i
 
 ## Checks
 
-```sh
-go vet ./... && go test ./...
-for b in zero2w radxa-zero3w; do dtc -@ -q -I dts -O dtb -o /dev/null boards/$b/mcp2515.dts; done
-```
-
-CI (`.github/workflows/ci.yml`) runs both.
+The list is in [AGENTS.md](AGENTS.md#checks); CI (`.github/workflows/ci.yml`) runs the same.

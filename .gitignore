@@ -1,1 +1,7 @@
 /out/
+# keys never enter the repo: secure-boot signing keys, BLE key material (docs/secure-boot.md, docs/threat-model.md)
+*.pem
+*.key
+*.p12
+.env
+.claude/settings.local.json

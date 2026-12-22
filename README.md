@@ -62,7 +62,8 @@ Left out on purpose: projects whose focus is unlocking FSD or defeating Autopilo
 | `kernel/` | Kernel config fragments; `flavor.sh BOARD` prints the lk-kernel flavor. |
 | `boards/<board>/` | Device-tree overlay for the MCP2515, boot files; the Radxa's U-Boot build. |
 | `scripts/build.sh` | Image for one board. `scripts/mkimg.sh`: the disk layout. `scripts/check-defaults.sh`: listen-only and an empty allow list are still the defaults. |
-| `docs/` | Hardware, threat model, secure boot, roadmap. |
+| `bench/spi-can/` | Bench test for a smaller, microcontroller-based box: three CAN buses on one nRF54L15. |
+| `docs/` | Hardware, bus capture, threat model, secure boot, roadmap. |
 
 ## Build
 

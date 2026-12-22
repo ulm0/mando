@@ -1,0 +1,40 @@
+/* Three MCP2518FD on the XIAO's SPI. INT needs a GPIO that can interrupt: D0-D5 (port 1) can, port 2 cannot. */
+
+/* D4 and D5 are the I2C pins; they are chip INTs here. */
+&i2c22 {
+	status = "disabled";
+};
+
+&spi00 {
+	status = "okay";
+	cs-gpios = <&xiao_d 0 GPIO_ACTIVE_LOW>,
+		   <&xiao_d 1 GPIO_ACTIVE_LOW>,
+		   <&xiao_d 2 GPIO_ACTIVE_LOW>;
+
+	can0: can@0 {
+		compatible = "microchip,mcp251xfd";
+		reg = <0>;
+		spi-max-frequency = <16000000>;
+		int-gpios = <&xiao_d 3 GPIO_ACTIVE_LOW>;
+		osc-freq = <40000000>;
+		bitrate = <500000>;
+	};
+
+	can1: can@1 {
+		compatible = "microchip,mcp251xfd";
+		reg = <1>;
+		spi-max-frequency = <16000000>;
+		int-gpios = <&xiao_d 4 GPIO_ACTIVE_LOW>;
+		osc-freq = <40000000>;
+		bitrate = <500000>;
+	};
+
+	can2: can@2 {
+		compatible = "microchip,mcp251xfd";
+		reg = <2>;
+		spi-max-frequency = <16000000>;
+		int-gpios = <&xiao_d 5 GPIO_ACTIVE_LOW>;
+		osc-freq = <40000000>;
+		bitrate = <500000>;
+	};
+};

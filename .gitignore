@@ -1,4 +1,7 @@
 /out/
+/bench/*/build/
+# bus recordings can hold the VIN (docs/capture.md)
+candump-*.log
 # keys never enter the repo: secure-boot signing keys, BLE key material (docs/secure-boot.md, docs/threat-model.md)
 *.pem
 *.key
